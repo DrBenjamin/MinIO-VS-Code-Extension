@@ -14,7 +14,7 @@ All available features of the MinIO Extension.
 
 ### MinIO Explorer
 
-The MinIO Explorer will show all buckets, folders and files from the configured MinIO endpoint. You can upload, download and delete files from the MinIO server.
+The MinIO Explorer will show all buckets, folders and files from the configured MinIO endpoint. File sizes are shown next to filenames. You can upload, download and delete files from the MinIO server.
 
 ![image](https://github.com/DrBenjamin/MinIO-VS-Code-Extension/blob/efa41e693871ca1fee0f67205cbec8556e543a5a/resources/MinIO%20Explorer.png?raw=true)
 

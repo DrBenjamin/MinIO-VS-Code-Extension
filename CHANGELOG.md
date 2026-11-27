@@ -2,6 +2,10 @@
 
 All notable changes to the "MinIO VS Code" extension will be documented in this file.
 
+## [3.3.5]
+
+- Added file size in the explorer view
+
 ## [3.3.4]
 
 - Added bucket removal feature to delete buckets from the MinIO server

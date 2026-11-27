@@ -2,6 +2,7 @@ import * as vscode from 'vscode';
 import * as Minio from 'minio';
 import { basename, posix } from 'path';
 import { parseMinioServerAddress } from './utils/minio-server-address';
+import { formatFileSize } from './utils/file-size';
 
 type AggregateErrorLike = Error & { errors: unknown[] };
 
@@ -39,6 +40,7 @@ export interface MinIONode {
     label: string;
     isDirectory: boolean;
     isBucket?: boolean;
+    size?: number;
 }
 
 export class MinIOModel {
@@ -141,7 +143,7 @@ export class MinIOModel {
             const children: MinIONode[] = [];
             const seenFolders = new Set<string>();
 
-            objectsStream.on('data', (obj: any) => {
+            objectsStream.on('data', (obj: Minio.BucketItem) => {
                 // Folders (common prefixes) are returned with a 'prefix' property when recursive=false
                 if (obj.prefix) {
                     const folderFullPath: string = obj.prefix; // e.g. 'folder1/' or 'folder1/sub2/'
@@ -176,7 +178,8 @@ export class MinIOModel {
                             resource: resourceUri,
                             label: fileName,
                             isDirectory: false,
-                            isBucket: false
+                            isBucket: false,
+                            size: obj.size
                         });
                     } else if (parts.length > 1 && parts[0]) {
                         // Fallback: infer folder from deeper object name (useful if recursive=true in future)
@@ -255,7 +258,10 @@ export class MinIOTreeDataProvider implements vscode.TreeDataProvider<MinIONode>
     }
 
     public getTreeItem(element: MinIONode): vscode.TreeItem {
-        const treeItem = new vscode.TreeItem(element.label);
+        const label = element.size === undefined
+            ? element.label
+            : `${element.label} (${formatFileSize(element.size)})`;
+        const treeItem = new vscode.TreeItem(label);
         treeItem.resourceUri = element.resource;
         
         if (element.isBucket) {
