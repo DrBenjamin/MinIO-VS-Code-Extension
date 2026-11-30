@@ -65,8 +65,28 @@
 					"group": "inline"
 				},
 				{
+					"command": "minio.exportFileList",
+					"when": "view == MinIOExplorer && viewItem == bucket",
+					"group": "inline"
+				},
+				{
+					"command": "minio.exportFileList",
+					"when": "view == MinIOExplorer && viewItem == folder",
+					"group": "inline"
+				},
+				{
 					"command": "minio.createFolder",
 					"when": "view == MinIOExplorer && viewItem == bucket",
+					"group": "1_actions@2"
+				},
+				{
+					"command": "minio.exportFileList",
+					"when": "view == MinIOExplorer && viewItem == bucket",
+					"group": "1_actions@3"
+				},
+				{
+					"command": "minio.exportFileList",
+					"when": "view == MinIOExplorer && viewItem == folder",
 					"group": "1_actions@2"
 				},
 				{
@@ -181,6 +201,15 @@
 				"command": "minio.exportBucketList",
 				"title": "Export bucket list",
 				"category": "minio"
+			},
+			{
+				"command": "minio.exportFileList",
+				"title": "Export file list",
+				"category": "minio",
+				"icon": {
+					"light": "resources/light/document.svg",
+					"dark": "resources/dark/document.svg"
+				}
 			},
 			{
 				"command": "minio.upload",

@@ -2,6 +2,10 @@
 
 All notable changes to the "MinIO VS Code" extension will be documented in this file.
 
+## [3.3.6]
+
+- Added file list export on bucket or folder level
+
 ## [3.3.5]
 
 - Added file size in the explorer view

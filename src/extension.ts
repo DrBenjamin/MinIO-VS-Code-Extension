@@ -9,6 +9,7 @@ import { deleteLocalFile } from './commands/delete';
 import { createBucket } from './commands/create-bucket';
 import { createFolder } from './commands/create-folder';
 import { exportBucketList } from './commands/export-bucket-list';
+import { exportFileList } from './commands/export-file-list';
 import { deleteBucket } from './commands/delete-bucket';
 import { deleteFolder } from './commands/delete-folder';
 
@@ -50,6 +51,9 @@ export function activate(context: ExtensionContext) {
     });
     commands.registerCommand(`${AppContext.extName}.exportBucketList`, async () => {
         await exportBucketList();
+    });
+    commands.registerCommand(`${AppContext.extName}.exportFileList`, async (node?: MinIONode) => {
+        await exportFileList(node);
     });
     commands.registerCommand(`${AppContext.extName}.createFolder`, async (node?: MinIONode) => {
         const created = await createFolder(node);
